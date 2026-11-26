@@ -26,13 +26,23 @@
 
 GitHubの「Code」→「Download ZIP」から、必要なファイル一式をまとめてダウンロードできます。
 
-## 導入手順（WordPress）
+## 導入手順
 
 ### 1. ファイルのコピー
 
-`js/`を有効化中のテーマ（子テーマを使う場合は子テーマ）の直下にコピーします。
+`js/`をサイト内（WordPressの場合はテーマ直下）にコピーします。
 
 ### 2. JSの読み込み
+
+#### HTMLの場合
+
+各ページの`</body>`の直前に追記します。`src`はコピーした場所に合わせて変更してください。
+
+```html
+<script src="js/viewport-optimize.js"></script>
+```
+
+#### WordPressの場合
 
 本リポジトリの`functions.php`の内容を、テーマの`functions.php`に追記します。
 
@@ -48,7 +58,7 @@ Chromeのデベロッパーツールで、画面幅を最小幅より狭くし�
 
 Elementsパネルで`<meta name="viewport">`の`content`が`width=最小幅`になり、ページが縮小表示されていることを確認する
 
-`<meta name="viewport">`が見つからない場合は、テーマの`header.php`に追加してください（JSは既存のタグを書き換えるだけで、新しく追加はしません）。
+`<meta name="viewport">`が見つからない場合は、`<head>`内に追加してください（JSは既存のタグを書き換えるだけで、新しく追加はしません）。
 
 ## 設定の変更
 
