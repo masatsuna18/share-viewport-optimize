@@ -19,10 +19,19 @@
     return Math.abs(window.orientation) === 90;
   }
 
-  function switchViewport() {
-    const width = isLandscape()
+  // ブラウザの幅（visualViewportの幅×拡大率）を返す。取得できない場合は画面サイズと向きから求める
+  function getWidth() {
+    const vv = window.visualViewport;
+    if (vv && vv.width > 0 && vv.scale > 0) {
+      return Math.round(vv.width * vv.scale);
+    }
+    return isLandscape()
       ? Math.max(screen.width, screen.height)
       : Math.min(screen.width, screen.height);
+  }
+
+  function switchViewport() {
+    const width = getWidth();
 
     // 幅が0と判定される場合（バックグラウンドタブ・アプリ内ブラウザなど）は通常表示にする
     const value = width > 0 && width <= MIN_WIDTH ? FIXED_CONTENT : DEFAULT_CONTENT;
@@ -36,6 +45,9 @@
   window.addEventListener('resize', switchViewport);
   window.addEventListener('orientationchange', switchViewport);
   window.addEventListener('pageshow', switchViewport);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', switchViewport);
+  }
 
   switchViewport();
 })();
